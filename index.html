@@ -21,7 +21,7 @@
       --gold-bg: #fef3c7;
       --border: #e5e7eb;
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 10px 25px -5px rgba(17, 24, 39, 0.07), 0 8px 10px -6px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 12px 28px -6px rgba(17, 24, 39, 0.08);
     }
     body.sepia-mode {
       --bg: #f3ead8;
@@ -55,11 +55,17 @@
       body { display: none !important; }
     }
 
-    /* Clean Editorial Header */
+    /* Focus-Blur Privacy Shield when switching windows/tabs */
+    body.privacy-blur #readerView .paper-frame {
+      filter: blur(18px) brightness(0.4);
+      transition: filter 0.1s ease;
+    }
+
+    /* Header */
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 13px 20px;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -96,7 +102,6 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--ink);
-      letter-spacing: -0.2px;
     }
     .brand-sub {
       margin: 0;
@@ -108,14 +113,16 @@
     .btn {
       border: 1px solid transparent;
       border-radius: 9px;
-      padding: 8px 14px;
+      padding: 9px 14px;
       font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
+      text-decoration: none;
       transition: all 0.15s ease;
     }
     .btn:active { transform: scale(0.98); }
@@ -123,16 +130,107 @@
     .btn-primary:hover { background: #1d4ed8; }
     .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
     .btn-outline:hover { background: var(--bg); }
+    .btn-tg { background: #0284c7; color: #ffffff; }
+    .btn-wa { background: #15803d; color: #ffffff; }
     .btn-pro { background: #111827; color: #fbbf24; border: 1px solid #374151; }
     .btn-pro.active { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
 
     .main-wrap {
       max-width: 1060px;
       margin: 0 auto;
-      padding: 24px 16px 64px;
+      padding: 22px 16px 64px;
     }
 
-    /* Subtle Hero Intro */
+    /* WELCOME GATE SCREEN */
+    #welcomeView {
+      max-width: 540px;
+      margin: 12px auto 0;
+    }
+    .welcome-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .welcome-poster {
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border);
+    }
+    .welcome-default-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+    }
+    .welcome-default-banner span {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .welcome-default-banner h2 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .welcome-default-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .welcome-body {
+      padding: 22px 24px 24px;
+    }
+    .welcome-body h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .welcome-body p.hint {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .input-group { margin-bottom: 12px; }
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .community-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* LIBRARY VIEW */
+    #libraryView { display: none; }
     .hero-note {
       display: flex;
       align-items: center;
@@ -143,7 +241,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px 20px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-sm);
     }
     .hero-note h2 {
@@ -155,6 +253,18 @@
       margin: 0;
       font-size: 13px;
       color: var(--muted);
+    }
+    .quick-social-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 18px;
     }
     .status-tag {
       font-size: 12px;
@@ -180,11 +290,9 @@
       border: 1px solid #bfdbfe;
       border-radius: 12px;
       padding: 14px 18px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    body.dark-mode .resume-card {
-      border-color: #334155;
-    }
+    body.dark-mode .resume-card { border-color: #334155; }
     .resume-info span {
       display: block;
       font-size: 11px;
@@ -195,10 +303,7 @@
       margin-bottom: 2px;
     }
     body.dark-mode .resume-info span { color: #60a5fa; }
-    .resume-info strong {
-      font-size: 14px;
-      color: var(--ink);
-    }
+    .resume-info strong { font-size: 14px; color: var(--ink); }
 
     /* Books Grid */
     .books-grid {
@@ -234,13 +339,9 @@
       background: var(--brand-soft);
       padding: 3px 9px;
       border-radius: 6px;
-      letter-spacing: 0.4px;
     }
     body.dark-mode .unit-badge { color: #93c5fd; }
-    .unit-size {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .unit-size { font-size: 12px; color: var(--muted); }
     .unit-title {
       margin: 0 0 12px;
       font-size: 16px;
@@ -269,7 +370,7 @@
       transition: width 0.3s ease;
     }
 
-    /* Reader View */
+    /* READER VIEW */
     #readerView { display: none; }
     .reader-bar {
       background: var(--surface);
@@ -283,7 +384,7 @@
       flex-wrap: wrap;
       gap: 10px;
       position: sticky;
-      top: 68px;
+      top: 66px;
       z-index: 90;
       box-shadow: var(--shadow-sm);
     }
@@ -296,7 +397,7 @@
     .doc-heading {
       font-size: 14px;
       font-weight: 700;
-      max-width: 300px;
+      max-width: 280px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -317,8 +418,8 @@
       overflow: hidden;
       max-width: 100%;
     }
-    .paper-frame.turn-next { animation: slideNext 0.24s ease-out; }
-    .paper-frame.turn-prev { animation: slidePrev 0.24s ease-out; }
+    .paper-frame.turn-next { animation: slideNext 0.22s ease-out; }
+    .paper-frame.turn-prev { animation: slidePrev 0.22s ease-out; }
     @keyframes slideNext {
       from { opacity: 0.5; transform: translateX(14px); }
       to { opacity: 1; transform: translateX(0); }
@@ -328,13 +429,27 @@
       to { opacity: 1; transform: translateX(0); }
     }
 
-    canvas#pdfCanvas {
+    #canvasContainer canvas {
       display: block;
       max-width: 100%;
       height: auto;
     }
-    body.dark-mode canvas#pdfCanvas { filter: invert(0.9) hue-rotate(180deg); }
-    body.sepia-mode canvas#pdfCanvas { filter: sepia(0.2) contrast(0.98); }
+    body.dark-mode #canvasContainer canvas { filter: invert(0.9) hue-rotate(180deg); }
+    body.sepia-mode #canvasContainer canvas { filter: sepia(0.2) contrast(0.98); }
+
+    /* Live Moving Anti-Leak Watermark Pill */
+    .moving-wm {
+      position: absolute;
+      z-index: 12;
+      pointer-events: none;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(17, 24, 39, 0.28);
+      background: rgba(255, 255, 255, 0.35);
+      padding: 3px 8px;
+      border-radius: 6px;
+      transition: top 1.4s ease, left 1.4s ease;
+    }
 
     .touch-overlay {
       position: absolute;
@@ -420,30 +535,7 @@
       max-height: 85vh;
       overflow-y: auto;
     }
-    .modal-card h3 {
-      margin: 0 0 6px;
-      font-size: 18px;
-    }
-    .input-group { margin-bottom: 12px; }
-    .input-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .input-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      font-size: 14px;
-      font-family: inherit;
-      background: var(--bg);
-      color: var(--ink);
-      -webkit-user-select: text;
-      user-select: text;
-    }
+    .modal-card h3 { margin: 0 0 6px; font-size: 18px; }
     .bm-row {
       display: flex;
       justify-content: space-between;
@@ -478,7 +570,44 @@
   </header>
 
   <main class="main-wrap">
-    <!-- LIBRARY -->
+    <!-- STEP 1: WELCOME GATE -->
+    <section id="welcomeView">
+      <div class="welcome-card">
+        <img id="welcomePosterImg" class="welcome-poster" style="display:none;" alt="Exam Matters FSO" />
+        <div id="welcomeDefaultBanner" class="welcome-default-banner">
+          <span>Official Study Portal</span>
+          <h2>Food Safety Officer (FSO) Digital Notes</h2>
+          <p>દરેક યુનિટના પ્રથમ 4 પેજ ફ્રી વાંચો • Smart Bookmark અને Auto-Resume સાથે</p>
+        </div>
+
+        <div class="welcome-body">
+          <h3>ફ્રી નોટ્સ વાંચવા માટે તમારી વિગત ભરો</h3>
+          <p class="hint">એક જ વખત નામ અને મોબાઇલ નંબર નાખવાથી બધા ફ્રી પ્રિવ્યૂ ખુલી જશે.</p>
+
+          <div class="input-group">
+            <label>તમારું પૂરું નામ</label>
+            <input type="text" id="wName" placeholder="દા.ત. Darshankumar" />
+          </div>
+          <div class="input-group">
+            <label>મોબાઇલ નંબર (10 અંક)</label>
+            <input type="tel" id="wMobile" maxlength="10" placeholder="9876543210" />
+          </div>
+
+          <div id="wMsg" style="font-size:13px; margin-bottom:10px; font-weight:600; color:#dc2626;"></div>
+
+          <button class="btn btn-primary" id="wStartBtn" style="width:100%; padding:12px; font-size:14px;" onclick="submitWelcomeGate()">
+            ફ્રી નોટ્સ વાંચવાનું શરૂ કરો →
+          </button>
+
+          <div class="community-links">
+            <a class="btn btn-tg" href="https://t.me/exammatterstech" target="_blank">Telegram Channel</a>
+            <a class="btn btn-wa" id="wWaLink" href="#" target="_blank">WhatsApp Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: LIBRARY -->
     <section id="libraryView">
       <div class="resume-card" id="resumeBanner">
         <div class="resume-info">
@@ -491,9 +620,19 @@
       <div class="hero-note">
         <div>
           <h2>FSO Digital Reading Room</h2>
-          <p id="studentGreeting">દરેક PDF ના પ્રથમ 4 પેજ ફ્રી વાંચી શકાશે • Auto-Resume &amp; Bookmark ઉપલબ્ધ</p>
+          <p id="studentGreeting">દરેક PDF ના પ્રથમ 4 પેજ ફ્રી વાંચી શકાશે</p>
         </div>
         <span class="status-tag" id="accessBadge">Free Preview (4 Pages / Unit)</span>
+      </div>
+
+      <div class="quick-social-strip">
+        <span style="font-size:13px; color:var(--muted); font-weight:500;">
+          અપડેટ્સ અને Full Course માટે જોડાઓ:
+        </span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a class="btn btn-tg" href="https://t.me/exammatterstech" target="_blank" style="padding:6px 12px; font-size:12px;">Telegram Channel</a>
+          <a class="btn btn-wa" id="libWaLink" href="#" target="_blank" style="padding:6px 12px; font-size:12px;">WhatsApp (₹299 Pass)</a>
+        </div>
       </div>
 
       <div id="catalogContainer" class="state-msg">
@@ -501,7 +640,7 @@
       </div>
     </section>
 
-    <!-- READER -->
+    <!-- STEP 3: READER -->
     <section id="readerView">
       <div class="reader-bar">
         <div class="bar-left">
@@ -521,7 +660,8 @@
         <div id="pageLoader" class="state-msg">પેજ ખુલી રહ્યું છે...</div>
 
         <div class="paper-frame" id="pageSheet" style="display:none;">
-          <canvas id="pdfCanvas"></canvas>
+          <div id="movingWm" class="moving-wm"></div>
+          <div id="canvasContainer"></div>
           <div class="touch-overlay" id="touchShield"></div>
         </div>
 
@@ -590,6 +730,7 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwHnwaCBctND1KY3OAGxIGgF5pCt-eXvF2KTu1_3MQ-Gsx2gNhb9ZBPNwQuVkSIslBrNA/exec";
+    const ADMIN_WA = "919979198228";
 
     pdfjsLib.GlobalWorkerOptions.workerSrc =
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
@@ -608,18 +749,42 @@
     let totalPages = 0;
     let zoomScale = window.innerWidth < 600 ? 1.15 : 1.45;
     let themeIndex = 0;
-    let adminWhatsapp = "919979198228";
     let coursePrice = 299;
 
+    // Fast In-Memory Page Cache + Background Preloader
+    const pageMemoryCache = {};
+    let activeRenderTask = null;
+    let activeRequestToken = 0;
+
+    // Anti-Leak Focus Blur & Shortcut Lock
+    window.addEventListener("blur", () => document.body.classList.add("privacy-blur"));
+    window.addEventListener("focus", () => document.body.classList.remove("privacy-blur"));
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) document.body.classList.add("privacy-blur");
+      else document.body.classList.remove("privacy-blur");
+    });
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && ["s", "p", "u", "c"].includes(e.key.toLowerCase())) {
         e.preventDefault();
       }
       if (e.key === "PrintScreen") {
+        document.body.classList.add("privacy-blur");
         navigator.clipboard && navigator.clipboard.writeText("");
+        setTimeout(() => document.body.classList.remove("privacy-blur"), 1500);
       }
     });
 
+    // Moving watermark position updater
+    setInterval(() => {
+      const wm = document.getElementById("movingWm");
+      if (!wm || document.getElementById("readerView").style.display === "none") return;
+      const topPct = 15 + Math.floor(Math.random() * 65);
+      const leftPct = 10 + Math.floor(Math.random() * 55);
+      wm.style.top = topPct + "%";
+      wm.style.left = leftPct + "%";
+    }, 3500);
+
+    // Swipe navigation
     let touchStartX = 0;
     document.getElementById("touchShield").addEventListener("touchstart", e => {
       touchStartX = e.changedTouches[0].screenX;
@@ -632,6 +797,24 @@
       }
     }, { passive: true });
 
+    function buildWhatsAppHref() {
+      const nm = userAuth.studentName || "Student";
+      const mb = userAuth.mobile || "";
+      const cd = userAuth.proCode ? `\nPro Code: ${userAuth.proCode}` : "";
+      const msg = encodeURIComponent(
+        `Hello Exam Matters! મારે Food Safety Officer (FSO) Study Notes (₹${coursePrice}) વિશે માહિતી / Full Access જોઈએ છે.\n\nName: ${nm}\nMobile: ${mb}${cd}`
+      );
+      return `https://wa.me/${ADMIN_WA}?text=${msg}`;
+    }
+
+    function refreshWhatsAppButtons() {
+      const href = buildWhatsAppHref();
+      const w1 = document.getElementById("wWaLink");
+      const w2 = document.getElementById("libWaLink");
+      if (w1) w1.href = href;
+      if (w2) w2.href = href;
+    }
+
     async function callApi(payload) {
       const res = await fetch(API_URL, {
         method: "POST",
@@ -642,9 +825,21 @@
     }
 
     async function initApp() {
+      refreshWhatsAppButtons();
+      // Show Welcome Gate first if student hasn't entered Name & Mobile yet
+      const hasRegisteredLead = Boolean(userAuth.mobile && userAuth.mobile.length === 10);
+      if (!hasRegisteredLead) {
+        document.getElementById("welcomeView").style.display = "block";
+        document.getElementById("libraryView").style.display = "none";
+      } else {
+        document.getElementById("welcomeView").style.display = "none";
+        document.getElementById("libraryView").style.display = "block";
+      }
+
       try {
         const res = await callApi({
           action: "initPortal",
+          studentName: userAuth.studentName || "",
           mobile: userAuth.mobile || "",
           proCode: userAuth.proCode || "",
           deviceId: deviceId
@@ -652,8 +847,15 @@
         if (!res.ok) throw new Error(res.message);
 
         catalogList = res.catalog || [];
-        adminWhatsapp = res.whatsapp || adminWhatsapp;
         coursePrice = res.price || 299;
+
+        // If Drive folder has welcome.jpg/png, display it on Welcome screen
+        if (res.welcomeImg) {
+          const img = document.getElementById("welcomePosterImg");
+          img.src = res.welcomeImg;
+          img.style.display = "block";
+          document.getElementById("welcomeDefaultBanner").style.display = "none";
+        }
 
         if (res.progress) {
           for (const k in res.progress) {
@@ -667,11 +869,64 @@
         }
 
         updateAccessUI(res.access);
+        refreshWhatsAppButtons();
         renderCatalog();
         renderResumeBanner();
       } catch (err) {
         document.getElementById("catalogContainer").innerHTML =
           `<div style="color:#dc2626;">${err.message}</div>`;
+      }
+    }
+
+    async function submitWelcomeGate() {
+      const name = document.getElementById("wName").value.trim();
+      const mobile = document.getElementById("wMobile").value.replace(/\D/g, "").slice(-10);
+      const msg = document.getElementById("wMsg");
+      const btn = document.getElementById("wStartBtn");
+
+      if (!name) {
+        msg.textContent = "કૃપા કરીને તમારું નામ લખો.";
+        return;
+      }
+      if (mobile.length !== 10) {
+        msg.textContent = "કૃપા કરીને 10 અંકનો સાચો મોબાઇલ નંબર લખો.";
+        return;
+      }
+
+      msg.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "ખુલી રહ્યું છે...";
+
+      try {
+        const res = await callApi({
+          action: "registerLead",
+          studentName: name,
+          mobile: mobile,
+          deviceId: deviceId
+        });
+        if (!res.ok) throw new Error(res.message);
+
+        userAuth.studentName = res.studentName;
+        userAuth.mobile = res.mobile;
+        localStorage.setItem("em_fso_auth", JSON.stringify(userAuth));
+
+        if (res.progress) {
+          localProgress = Object.assign({}, localProgress, res.progress);
+          localStorage.setItem("em_fso_progress", JSON.stringify(localProgress));
+        }
+
+        refreshWhatsAppButtons();
+        document.getElementById("welcomeView").style.display = "none";
+        document.getElementById("libraryView").style.display = "block";
+        document.getElementById("studentGreeting").textContent =
+          `નમસ્તે ${userAuth.studentName} • દરેક PDF ના પ્રથમ 4 પેજ ફ્રી વાંચી શકાશે`;
+        renderCatalog();
+        renderResumeBanner();
+      } catch (err) {
+        msg.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "ફ્રી નોટ્સ વાંચવાનું શરૂ કરો →";
       }
     }
 
@@ -682,11 +937,11 @@
 
       if (access && access.isPro) {
         userAuth.isPro = true;
-        userAuth.studentName = access.studentName;
+        userAuth.studentName = access.studentName || userAuth.studentName;
         localStorage.setItem("em_fso_auth", JSON.stringify(userAuth));
         badge.className = "status-tag unlocked";
         badge.textContent = "Pro Pass Active • Full Access";
-        greet.textContent = `નમસ્તે ${access.studentName || ""} • તમામ યુનિટ્સ અનલોક છે`;
+        greet.textContent = `નમસ્તે ${userAuth.studentName || ""} • તમામ યુનિટ્સ અનલોક છે`;
         proBtn.className = "btn btn-pro active";
         proBtn.textContent = "Pro Active";
       } else {
@@ -694,8 +949,8 @@
         localStorage.setItem("em_fso_auth", JSON.stringify(userAuth));
         badge.className = "status-tag";
         badge.textContent = "Free Preview (4 Pages / Unit)";
-        if (access && access.studentName) {
-          greet.textContent = `${access.studentName} — Status: ${access.status}`;
+        if (userAuth.studentName) {
+          greet.textContent = `નમસ્તે ${userAuth.studentName} • દરેક PDF ના પ્રથમ 4 પેજ ફ્રી વાંચી શકાશે`;
         }
       }
     }
@@ -730,7 +985,7 @@
                 <div class="prog-bar" style="width:${pct}%"></div>
               </div>
             </div>
-            <button class="btn btn-primary" style="width:100%; justify-content:center;"
+            <button class="btn btn-primary" style="width:100%;"
               onclick="openBook('${book.bookCode}', ${hasHistory ? prog.lastPage : 1})">
               ${hasHistory ? "Resume Page " + prog.lastPage + " →" : "વાંચવાનું શરૂ કરો →"}
             </button>
@@ -756,6 +1011,8 @@
     function openBook(bookCode, startPage) {
       currentBook = catalogList.find(b => b.bookCode === bookCode);
       if (!currentBook) return;
+      totalPages = 0;
+      document.getElementById("totalPagesLabel").textContent = "--";
       document.getElementById("libraryView").style.display = "none";
       document.getElementById("readerView").style.display = "block";
       document.getElementById("readerBookTitle").textContent = currentBook.title;
@@ -764,22 +1021,86 @@
     }
 
     function backToLibrary() {
+      activeRequestToken++;
+      if (activeRenderTask) {
+        try { activeRenderTask.cancel(); } catch (e) {}
+        activeRenderTask = null;
+      }
       document.getElementById("readerView").style.display = "none";
       document.getElementById("libraryView").style.display = "block";
       renderCatalog();
       renderResumeBanner();
     }
 
-    async function goPage(targetPage) {
-      if (!currentBook || targetPage < 1) return;
+    function getCacheKey(bookCode, pageNum) {
+      return `${bookCode}_${pageNum}_${userAuth.isPro ? "PRO" : "FREE"}`;
+    }
+
+    // Silently preloads next page in background so turning pages takes ~0.2s
+    async function preloadNextPage(bookCode, nextPageNum) {
+      if (totalPages > 0 && nextPageNum > totalPages) return;
+      if (!userAuth.isPro && nextPageNum > 4) return;
+      const key = getCacheKey(bookCode, nextPageNum);
+      if (pageMemoryCache[key]) return;
+
+      try {
+        const res = await callApi({
+          action: "getPage",
+          bookCode: bookCode,
+          pageNum: nextPageNum,
+          mobile: userAuth.mobile || "",
+          proCode: userAuth.proCode || "",
+          deviceId: deviceId
+        });
+        if (res.ok && res.pageData && !res.pageData.locked) {
+          const binary = atob(res.pageData.pdfBase64);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+          pageMemoryCache[key] = {
+            totalPages: res.pageData.totalPages,
+            bytes: bytes
+          };
+        }
+      } catch (e) {}
+    }
+
+    async function goPage(targetPage, isZoomOnly = false) {
+      if (!currentBook || isNaN(targetPage) || targetPage < 1) return;
       if (totalPages > 0 && targetPage > totalPages) return;
+
+      const reqToken = ++activeRequestToken;
+      if (activeRenderTask) {
+        try { activeRenderTask.cancel(); } catch (e) {}
+        activeRenderTask = null;
+      }
 
       const prevPage = currentPage;
       currentPage = targetPage;
       document.getElementById("pageInput").value = currentPage;
-      document.getElementById("pageLoader").style.display = "block";
-      document.getElementById("pageSheet").style.display = "none";
       document.getElementById("lockCard").style.display = "none";
+
+      const cacheKey = getCacheKey(currentBook.bookCode, currentPage);
+      const cached = pageMemoryCache[cacheKey];
+
+      if (cached) {
+        totalPages = cached.totalPages;
+        document.getElementById("totalPagesLabel").textContent = totalPages;
+        document.getElementById("pageInput").max = totalPages;
+        document.getElementById("pageLoader").style.display = "none";
+        try {
+          await renderBytesToFreshCanvas(cached.bytes, currentPage >= prevPage ? "turn-next" : "turn-prev", reqToken);
+          if (reqToken === activeRequestToken) {
+            saveReadingProgress();
+            updateBookmarkUI();
+            preloadNextPage(currentBook.bookCode, currentPage + 1);
+          }
+        } catch (e) {}
+        return;
+      }
+
+      document.getElementById("pageLoader").style.display = "block";
+      document.getElementById("pageLoader").textContent = "પેજ ખુલી રહ્યું છે...";
+      document.getElementById("pageSheet").style.display = "none";
 
       try {
         const res = await callApi({
@@ -791,6 +1112,7 @@
           deviceId: deviceId
         });
 
+        if (reqToken !== activeRequestToken) return;
         if (!res.ok) throw new Error(res.message);
         updateAccessUI(res.access);
 
@@ -806,31 +1128,61 @@
         document.getElementById("totalPagesLabel").textContent = totalPages;
         document.getElementById("pageInput").max = totalPages;
 
-        await renderBase64Page(pd.pdfBase64, currentPage >= prevPage ? "turn-next" : "turn-prev");
+        const binary = atob(pd.pdfBase64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+
+        pageMemoryCache[getCacheKey(currentBook.bookCode, currentPage)] = {
+          totalPages: totalPages,
+          bytes: bytes
+        };
+
+        await renderBytesToFreshCanvas(bytes, currentPage >= prevPage ? "turn-next" : "turn-prev", reqToken);
+        if (reqToken !== activeRequestToken) return;
+
         saveReadingProgress();
         updateBookmarkUI();
+        preloadNextPage(currentBook.bookCode, currentPage + 1);
       } catch (err) {
+        if (reqToken !== activeRequestToken) return;
+        if (err && err.name === "RenderingCancelledException") return;
+        document.getElementById("pageLoader").style.display = "block";
         document.getElementById("pageLoader").innerHTML =
           `<span style="color:#dc2626;">${err.message}</span>`;
       }
     }
 
-    async function renderBase64Page(base64Str, animClass) {
-      const binary = atob(base64Str);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    async function renderBytesToFreshCanvas(bytes, animClass, reqToken) {
+      const freshCanvas = document.createElement("canvas");
+      const ctx = freshCanvas.getContext("2d");
 
-      const pdfDoc = await pdfjsLib.getDocument({ data: bytes }).promise;
+      const pdfDoc = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+      if (reqToken !== activeRequestToken) return;
+
       const page = await pdfDoc.getPage(1);
+      if (reqToken !== activeRequestToken) return;
+
       const viewport = page.getViewport({ scale: zoomScale });
+      freshCanvas.width = viewport.width;
+      freshCanvas.height = viewport.height;
 
-      const canvas = document.getElementById("pdfCanvas");
-      const ctx = canvas.getContext("2d");
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
+      const renderTask = page.render({ canvasContext: ctx, viewport: viewport });
+      activeRenderTask = renderTask;
+      await renderTask.promise;
+      activeRenderTask = null;
 
-      await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-      drawCanvasWatermark(ctx, canvas.width, canvas.height);
+      if (reqToken !== activeRequestToken) return;
+
+      drawCanvasWatermark(ctx, freshCanvas.width, freshCanvas.height);
+
+      const wmDiv = document.getElementById("movingWm");
+      wmDiv.textContent = userAuth.isPro
+        ? `${userAuth.studentName || ""} • ${userAuth.mobile} • ${userAuth.proCode}`
+        : `${userAuth.studentName || "Preview"} • ${userAuth.mobile || ""}`;
+
+      const container = document.getElementById("canvasContainer");
+      container.innerHTML = "";
+      container.appendChild(freshCanvas);
 
       const sheet = document.getElementById("pageSheet");
       sheet.classList.remove("turn-next", "turn-prev");
@@ -842,7 +1194,7 @@
     function drawCanvasWatermark(ctx, w, h) {
       const wmText = userAuth.isPro
         ? `EXAM MATTERS • ${userAuth.studentName || "PRO"} • ${userAuth.mobile} • ${userAuth.proCode}`
-        : `EXAM MATTERS FSO • PREVIEW • ${deviceId.slice(0, 10)}`;
+        : `EXAM MATTERS FSO • ${userAuth.studentName || "FREE"} • ${userAuth.mobile || deviceId.slice(0, 8)}`;
 
       ctx.save();
       ctx.globalAlpha = 0.12;
@@ -860,7 +1212,7 @@
 
     function changeZoom(delta) {
       zoomScale = Math.min(2.4, Math.max(0.8, zoomScale + delta));
-      goPage(currentPage);
+      goPage(currentPage, true);
     }
 
     function cycleTheme() {
@@ -993,7 +1345,7 @@
 
       try {
         if (code.length >= 6) {
-          userAuth.studentName = name;
+          userAuth.studentName = name || userAuth.studentName;
           userAuth.mobile = mobile;
           userAuth.proCode = code;
           localStorage.setItem("em_fso_auth", JSON.stringify(userAuth));
@@ -1026,6 +1378,7 @@
           userAuth.proCode = res.proCode;
           localStorage.setItem("em_fso_auth", JSON.stringify(userAuth));
           document.getElementById("inCode").value = res.proCode;
+          refreshWhatsAppButtons();
 
           const waText = encodeURIComponent(
             `Hello Exam Matters! મારે Food Safety Officer (FSO) Study Notes (₹${coursePrice}) અનલોક કરવા છે.\n\n` +
@@ -1033,7 +1386,7 @@
           );
           msgBox.style.color = "#111827";
           msgBox.innerHTML = `તમારો કોડ: <strong>${res.proCode}</strong> બની ગયો છે. એક્ટિવ કરવા WhatsApp પર મેસેજ મોકલો:<br><br>` +
-            `<a class="btn btn-primary" target="_blank" href="https://wa.me/${adminWhatsapp}?text=${waText}">WhatsApp પર મોકલો (₹${coursePrice})</a>`;
+            `<a class="btn btn-wa" target="_blank" href="https://wa.me/${ADMIN_WA}?text=${waText}">WhatsApp પર મોકલો (₹${coursePrice})</a>`;
         }
       } catch (err) {
         msgBox.style.color = "#dc2626";
