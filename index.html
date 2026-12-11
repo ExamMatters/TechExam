@@ -3,429 +3,597 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Exam Matters — Food Safety Officer (FSO) Study Portal</title>
+  <title>Exam Matters | Food Safety Officer (FSO) Study Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f8fafc;
       --surface: #ffffff;
-      --paper: #fffdf9;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #d97706;
-      --border: #e2e8f0;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --paper: #fffef9;
+      --ink: #111827;
+      --muted: #6b7280;
+      --brand: #1e3a8a;
+      --brand-soft: #eff6ff;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --border: #e5e7eb;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(17, 24, 39, 0.07), 0 8px 10px -6px rgba(17, 24, 39, 0.04);
     }
     body.sepia-mode {
-      --bg: #efe6d5;
-      --surface: #f7f0e2;
-      --paper: #fbf5e8;
-      --text: #2c2216;
-      --muted: #6e5d49;
-      --border: #dfd3be;
+      --bg: #f3ead8;
+      --surface: #faf4e8;
+      --paper: #fdf8ee;
+      --ink: #292118;
+      --muted: #6e604f;
+      --border: #e3d6be;
     }
     body.dark-mode {
-      --bg: #0b1120;
+      --bg: #0f172a;
       --surface: #1e293b;
       --paper: #162032;
-      --text: #f1f5f9;
+      --ink: #f8fafc;
       --muted: #94a3b8;
       --border: #334155;
+      --brand-soft: #1e293b;
     }
 
     * { box-sizing: border-box; -webkit-user-select: none; user-select: none; }
     body {
       margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Gujarati', sans-serif;
       background: var(--bg);
-      color: var(--text);
-      transition: background 0.25s, color 0.25s;
+      color: var(--ink);
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    /* Anti-Print Protection */
     @media print {
       body { display: none !important; }
     }
 
-    /* Top Navbar */
-    .navbar {
-      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
-      color: #fff;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* Clean Editorial Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge {
-      background: #f59e0b; color: #0f172a; font-weight: 800;
-      padding: 4px 9px; border-radius: 6px; font-size: 13px;
-    }
-    .brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
-    .brand small { display: block; font-size: 11px; color: #cbd5e1; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .btn {
-      border: none; border-radius: 8px; padding: 8px 13px; font-size: 13px;
-      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      transition: transform 0.1s, opacity 0.2s;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-gold { background: #f59e0b; color: #0f172a; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-outline { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
-    .btn-light { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-
-    .container { max-width: 1040px; margin: 0 auto; padding: 18px 14px 60px; }
-
-    /* Resume Banner */
-    .resume-banner {
-      background: linear-gradient(135deg, #0f766e, #0d9488);
-      color: #fff;
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 18px;
-      display: none;
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow);
     }
-    .resume-banner h3 { margin: 0 0 4px; font-size: 15px; }
-    .resume-banner p { margin: 0; font-size: 13px; opacity: 0.92; }
-
-    /* Status Bar */
-    .status-strip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 18px;
+    .brand-wrap {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
-    .pill {
-      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px;
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
     }
-    .pill-free { background: #fef3c7; color: #92400e; }
-    .pill-pro { background: #dcfce7; color: #166534; }
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+    .brand-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
 
-    /* Library Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
     }
-    .book-card {
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--brand); color: #ffffff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { background: var(--bg); }
+    .btn-pro { background: #111827; color: #fbbf24; border: 1px solid #374151; }
+    .btn-pro.active { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+
+    .main-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* Subtle Hero Intro */
+    .hero-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-note h2 {
+      margin: 0 0 2px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .hero-note p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .status-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: var(--gold-bg);
+      color: var(--gold);
+    }
+    .status-tag.unlocked {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* Resume Bar */
+    .resume-card {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--brand-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+    body.dark-mode .resume-card {
+      border-color: #334155;
+    }
+    .resume-info span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--brand);
+      margin-bottom: 2px;
+    }
+    body.dark-mode .resume-info span { color: #60a5fa; }
+    .resume-info strong {
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    /* Books Grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .unit-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .unit-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .unit-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+    }
+    body.dark-mode .unit-badge { color: #93c5fd; }
+    .unit-size {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .unit-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .unit-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .prog-track {
+      height: 5px;
+      background: var(--border);
+      border-radius: 99px;
       overflow: hidden;
+      margin-bottom: 14px;
     }
-    .book-spine {
-      position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
-      background: linear-gradient(180deg, #0f766e, #f59e0b);
+    .prog-bar {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 99px;
+      transition: width 0.3s ease;
     }
-    .book-code {
-      font-size: 11px; font-weight: 800; color: var(--primary);
-      text-transform: uppercase; letter-spacing: 0.6px;
-    }
-    .book-title { font-size: 16px; font-weight: 700; margin: 6px 0 8px; line-height: 1.35; }
-    .book-meta { font-size: 12px; color: var(--muted); display: flex; gap: 12px; margin-bottom: 12px; }
-    .progress-wrap { margin-bottom: 12px; }
-    .progress-bar {
-      height: 6px; background: var(--border); border-radius: 99px; overflow: hidden;
-    }
-    .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s; }
-    .progress-label { font-size: 11px; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; }
 
     /* Reader View */
     #readerView { display: none; }
-    .reader-toolbar {
+    .reader-bar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       position: sticky;
-      top: 58px;
+      top: 68px;
       z-index: 90;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      box-shadow: var(--shadow-sm);
     }
-    .tool-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .bar-left, .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .doc-heading {
+      font-size: 14px;
+      font-weight: 700;
+      max-width: 300px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    /* Book Stage */
-    .book-stage {
+    .stage-wrap {
       display: flex;
       justify-content: center;
       align-items: flex-start;
       min-height: 68vh;
-      position: relative;
     }
-    .page-sheet {
+    .paper-frame {
       background: var(--paper);
       border: 1px solid var(--border);
-      border-radius: 6px 14px 14px 6px;
-      box-shadow: -6px 0 14px rgba(0,0,0,0.08), 0 18px 40px rgba(15,23,42,0.16);
+      border-radius: 4px 12px 12px 4px;
+      box-shadow: -4px 0 10px rgba(0, 0, 0, 0.05), 0 18px 36px rgba(15, 23, 42, 0.12);
       position: relative;
       overflow: hidden;
       max-width: 100%;
-      transition: transform 0.22s ease, opacity 0.22s ease;
     }
-    .page-sheet.flip-next { animation: pageTurnNext 0.28s ease; }
-    .page-sheet.flip-prev { animation: pageTurnPrev 0.28s ease; }
-    @keyframes pageTurnNext {
-      0% { opacity: 0.45; transform: translateX(18px) scale(0.99); }
-      100% { opacity: 1; transform: translateX(0) scale(1); }
+    .paper-frame.turn-next { animation: slideNext 0.24s ease-out; }
+    .paper-frame.turn-prev { animation: slidePrev 0.24s ease-out; }
+    @keyframes slideNext {
+      from { opacity: 0.5; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
     }
-    @keyframes pageTurnPrev {
-      0% { opacity: 0.45; transform: translateX(-18px) scale(0.99); }
-      100% { opacity: 1; transform: translateX(0) scale(1); }
+    @keyframes slidePrev {
+      from { opacity: 0.5; transform: translateX(-14px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
-    canvas#pdfCanvas { display: block; max-width: 100%; height: auto; }
+    canvas#pdfCanvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
     body.dark-mode canvas#pdfCanvas { filter: invert(0.9) hue-rotate(180deg); }
-    body.sepia-mode canvas#pdfCanvas { filter: sepia(0.22) contrast(0.98); }
+    body.sepia-mode canvas#pdfCanvas { filter: sepia(0.2) contrast(0.98); }
 
-    /* Transparent Anti-Copy Shield + Live Watermark Overlay */
-    .anti-copy-shield {
+    .touch-overlay {
       position: absolute;
       inset: 0;
       z-index: 10;
-      background: transparent;
     }
 
-    /* Locked Upgrade Card (Page 5+) */
-    .lock-card {
-      background: var(--surface);
-      border: 2px dashed #f59e0b;
-      border-radius: 16px;
-      padding: 32px 22px;
-      text-align: center;
-      max-width: 480px;
-      margin: 24px auto;
-      box-shadow: var(--shadow);
-    }
-    .lock-icon { font-size: 42px; margin-bottom: 10px; }
-    .lock-card h2 { margin: 0 0 8px; font-size: 20px; }
-    .lock-card p { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 18px; }
-
-    /* Bottom Page Navigation */
-    .bottom-nav {
+    /* Paywall Card */
+    .paywall-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-top: 14px;
+      border-radius: 16px;
+      padding: 36px 24px;
+      text-align: center;
+      max-width: 460px;
+      margin: 28px auto;
+      box-shadow: var(--shadow-md);
+    }
+    .paywall-box h3 {
+      margin: 10px 0 8px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .paywall-box p {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Footer Controls */
+    .pager-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-top: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-    .page-jump {
-      display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+    .page-counter {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
     }
-    .page-jump input {
-      width: 54px; padding: 5px 6px; border-radius: 6px; border: 1px solid var(--border);
-      text-align: center; font-weight: 700; background: var(--bg); color: var(--text);
-      -webkit-user-select: text; user-select: text;
+    .page-counter input {
+      width: 52px;
+      padding: 5px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-weight: 700;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-user-select: text;
+      user-select: text;
     }
 
-    /* Bookmark Drawer / Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.65);
-      display: none; align-items: center; justify-content: center;
-      z-index: 200; padding: 16px;
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
     }
-    .modal-box {
-      background: var(--surface); color: var(--text);
-      border-radius: 16px; padding: 20px; width: 100%; max-width: 430px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-      max-height: 85vh; overflow-y: auto;
+    .modal-card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+      max-height: 85vh;
+      overflow-y: auto;
     }
-    .modal-box h3 { margin: 0 0 10px; font-size: 18px; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
-    .field input {
-      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
-      font-size: 14px; background: var(--bg); color: var(--text);
-      -webkit-user-select: text; user-select: text;
+    .modal-card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
     }
-    .bm-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
-      margin-bottom: 8px; background: var(--bg);
+    .input-group { margin-bottom: 12px; }
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
-    .loader {
-      text-align: center; padding: 48px 20px; color: var(--muted); font-weight: 600;
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    .bm-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+    .state-msg {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
     }
   </style>
 </head>
 <body oncontextmenu="return false;">
 
-  <!-- Top Navbar -->
-  <header class="navbar">
-    <div class="brand">
-      <span class="brand-badge">EXAM MATTERS</span>
-      <div>
-        <h1>Food Safety Officer (FSO)</h1>
-        <small>Protected E-Book &amp; Study Material Reader</small>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="brand-mark">EM</div>
+        <div>
+          <h1 class="brand-title">Exam Matters</h1>
+          <p class="brand-sub">Food Safety Officer (FSO) Study Notes</p>
+        </div>
       </div>
-    </div>
-    <div class="nav-actions">
-      <button class="btn btn-gold" id="proBtn" onclick="openProModal()">🔓 Pro Pass (₹299)</button>
+      <button class="btn btn-pro" id="proBtn" onclick="openProModal()">Full Access • ₹299</button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- LIBRARY VIEW -->
+  <main class="main-wrap">
+    <!-- LIBRARY -->
     <section id="libraryView">
-      <!-- Continue / Resume Last Read Banner -->
-      <div class="resume-banner" id="resumeBanner">
-        <div>
-          <h3>📖 Continue Reading (જ્યાંથી અટક્યા હતા ત્યાંથી આગળ વાંચો)</h3>
-          <p id="resumeText">Loading last session...</p>
+      <div class="resume-card" id="resumeBanner">
+        <div class="resume-info">
+          <span>Continue Reading</span>
+          <strong id="resumeText">Unit 1 — Page 1</strong>
         </div>
-        <button class="btn btn-gold" id="resumeBtn">▶ Resume Page</button>
+        <button class="btn btn-primary" id="resumeBtn">Resume Reading →</button>
       </div>
 
-      <!-- User Status Strip -->
-      <div class="status-strip">
+      <div class="hero-note">
         <div>
-          <span class="pill pill-free" id="accessBadge">FREE PREVIEW (First 4 Pages / PDF)</span>
-          <span id="studentGreeting" style="font-size:13px; margin-left:8px; font-weight:600;"></span>
+          <h2>FSO Digital Reading Room</h2>
+          <p id="studentGreeting">દરેક PDF ના પ્રથમ 4 પેજ ફ્રી વાંચી શકાશે • Auto-Resume &amp; Bookmark ઉપલબ્ધ</p>
         </div>
-        <div style="font-size:12px; color:var(--muted);">
-          🔒 Protected Reader • Bookmark &amp; Auto-Resume Active
-        </div>
+        <span class="status-tag" id="accessBadge">Free Preview (4 Pages / Unit)</span>
       </div>
 
-      <div id="catalogContainer" class="loader">
-        ⏳ FSO સ્ટડી મટિરિયલ લોડ થઈ રહ્યું છે...
+      <div id="catalogContainer" class="state-msg">
+        નોટ્સ લોડ થઈ રહી છે, કૃપા કરીને થોડી રાહ જુઓ...
       </div>
     </section>
 
-    <!-- READER VIEW -->
+    <!-- READER -->
     <section id="readerView">
-      <div class="reader-toolbar">
-        <div class="tool-group">
-          <button class="btn btn-light" onclick="backToLibrary()">⬅ બધી નોટ્સ</button>
-          <strong id="readerBookTitle" style="font-size:14px;">Unit Title</strong>
+      <div class="reader-bar">
+        <div class="bar-left">
+          <button class="btn btn-outline" onclick="backToLibrary()">← બધા યુનિટ</button>
+          <span class="doc-heading" id="readerBookTitle">Unit Title</span>
         </div>
-
-        <div class="tool-group">
-          <button class="btn btn-light" id="bookmarkToggleBtn" onclick="toggleBookmark()">🔖 Bookmark</button>
-          <button class="btn btn-light" onclick="openBookmarksModal()">📑 Saved (<span id="bmCount">0</span>)</button>
-          <button class="btn btn-light" onclick="changeZoom(-0.15)">➖</button>
-          <button class="btn btn-light" onclick="changeZoom(0.15)">➕</button>
-          <button class="btn btn-light" onclick="cycleTheme()" title="Day / Sepia / Night Mode">🌗 Theme</button>
+        <div class="bar-right">
+          <button class="btn btn-outline" id="bookmarkToggleBtn" onclick="toggleBookmark()">Bookmark</button>
+          <button class="btn btn-outline" onclick="openBookmarksModal()">Saved (<span id="bmCount">0</span>)</button>
+          <button class="btn btn-outline" onclick="changeZoom(-0.15)">−</button>
+          <button class="btn btn-outline" onclick="changeZoom(0.15)">+</button>
+          <button class="btn btn-outline" onclick="cycleTheme()">Paper Mode</button>
         </div>
       </div>
 
-      <!-- Page Display Area -->
-      <div class="book-stage" id="bookStage">
-        <div id="pageLoader" class="loader">📖 પેજ ખુલી રહ્યું છે...</div>
+      <div class="stage-wrap">
+        <div id="pageLoader" class="state-msg">પેજ ખુલી રહ્યું છે...</div>
 
-        <div class="page-sheet" id="pageSheet" style="display:none;">
+        <div class="paper-frame" id="pageSheet" style="display:none;">
           <canvas id="pdfCanvas"></canvas>
-          <div class="anti-copy-shield" id="touchShield"></div>
+          <div class="touch-overlay" id="touchShield"></div>
         </div>
 
-        <!-- Locked Upgrade View for Page 5+ -->
-        <div class="lock-card" id="lockCard" style="display:none;">
-          <div class="lock-icon">🔒</div>
-          <h2>પ્રથમ 4 પેજ ફ્રી પ્રિવ્યૂ પૂર્ણ થયા!</h2>
+        <div class="paywall-box" id="lockCard" style="display:none;">
+          <div style="font-size:34px;">🔒</div>
+          <h3>પ્રથમ 4 પેજ ફ્રી પ્રિવ્યૂ પૂર્ણ થયા</h3>
           <p>
-            આ યુનિટના બાકીના બધા પેજ અને સંપૂર્ણ <strong>Food Safety Officer (FSO) Study Material</strong> અનલોક કરવા માટે <strong>₹299 Pro Pass</strong> મેળવો.
+            આ યુનિટના આગળના બધા પેજ અને સંપૂર્ણ FSO Study Material અનલોક કરવા માટે ₹299 Pro Pass મેળવો.
           </p>
-          <button class="btn btn-gold" style="font-size:15px; padding:12px 20px;" onclick="openProModal()">
-            🔓 Unlock Full FSO Notes (₹299)
+          <button class="btn btn-primary" style="padding:11px 20px; font-size:14px;" onclick="openProModal()">
+            Unlock All Units • ₹299
           </button>
         </div>
       </div>
 
-      <!-- Bottom Page Flip Controls -->
-      <div class="bottom-nav">
-        <button class="btn btn-primary" id="prevPageBtn" onclick="goPage(currentPage - 1)">◀ પાછલું પેજ</button>
-        <div class="page-jump">
+      <div class="pager-bar">
+        <button class="btn btn-outline" onclick="goPage(currentPage - 1)">← પાછલું પેજ</button>
+        <div class="page-counter">
           <span>Page</span>
           <input type="number" id="pageInput" min="1" value="1" onchange="goPage(parseInt(this.value,10))" />
-          <span>/ <span id="totalPagesLabel">--</span></span>
+          <span>of <span id="totalPagesLabel">--</span></span>
         </div>
-        <button class="btn btn-primary" id="nextPageBtn" onclick="goPage(currentPage + 1)">આગળનું પેજ ▶</button>
+        <button class="btn btn-primary" onclick="goPage(currentPage + 1)">આગળનું પેજ →</button>
       </div>
     </section>
   </main>
 
   <!-- PRO PASS MODAL -->
-  <div class="modal-backdrop" id="proModal">
-    <div class="modal-box">
-      <h3>🔓 FSO Pro Pass — ₹299</h3>
-      <p style="font-size:13px; color:var(--muted); margin-top:0;">
-        એક વખત ₹299 ભરીને બધા FSO યુનિટ્સના 100% પેજ અનલોક કરો (1 Mobile + 1 Device Lock).
+  <div class="modal-bg" id="proModal">
+    <div class="modal-card">
+      <h3>FSO Complete Notes • ₹299</h3>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 14px;">
+        તમામ FSO યુનિટ્સના 100% પેજ અનલોક કરો (1 Mobile + 1 Device Lock).
       </p>
 
-      <div class="field">
-        <label>તમારું પૂરું નામ (Student Name)</label>
-        <input type="text" id="inName" placeholder="દા.ત. Darshankumar" />
+      <div class="input-group">
+        <label>તમારું નામ</label>
+        <input type="text" id="inName" placeholder="તમારું પૂરું નામ લખો" />
       </div>
-      <div class="field">
+      <div class="input-group">
         <label>મોબાઇલ નંબર (10 અંક)</label>
         <input type="tel" id="inMobile" maxlength="10" placeholder="9876543210" />
       </div>
-      <div class="field">
-        <label>Pro Pass Code (જો મળી ગયો હોય તો નાખો)</label>
-        <input type="text" id="inCode" maxlength="8" placeholder="8-અક્ષરનો કોડ (નવો કોડ લેવા ખાલી રાખો)" style="text-transform:uppercase;" />
+      <div class="input-group">
+        <label>Pro Pass Code (જો કોડ મળી ગયો હોય તો લખો)</label>
+        <input type="text" id="inCode" maxlength="8" placeholder="નવો કોડ લેવા માટે ખાલી રાખો" style="text-transform:uppercase;" />
       </div>
 
       <div id="proMsg" style="font-size:13px; margin-bottom:12px; font-weight:600;"></div>
 
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-primary" style="flex:1;" onclick="verifyOrRegisterPro()">✅ Verify / Get Code</button>
-        <button class="btn btn-light" onclick="closeModal('proModal')">બંધ કરો</button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" style="flex:1; justify-content:center;" onclick="verifyOrRegisterPro()">Verify / Get Code</button>
+        <button class="btn btn-outline" onclick="closeModal('proModal')">બંધ કરો</button>
       </div>
     </div>
   </div>
 
-  <!-- BOOKMARKS LIST MODAL -->
-  <div class="modal-backdrop" id="bmModal">
-    <div class="modal-box">
-      <h3>📑 Saved Bookmarks</h3>
-      <div id="bmListContainer"></div>
-      <button class="btn btn-light" style="width:100%; margin-top:10px;" onclick="closeModal('bmModal')">બંધ કરો</button>
+  <!-- BOOKMARKS MODAL -->
+  <div class="modal-bg" id="bmModal">
+    <div class="modal-card">
+      <h3>Saved Bookmarks</h3>
+      <div id="bmListContainer" style="margin-top:12px;"></div>
+      <button class="btn btn-outline" style="width:100%; justify-content:center; margin-top:8px;" onclick="closeModal('bmModal')">બંધ કરો</button>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // અહીં તમારી Apps Script Web App URL પેસ્ટ કરો (Deploy -> Web App -> Anyone)
-    // =========================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwHnwaCBctND1KY3OAGxIGgF5pCt-eXvF2KTu1_3MQ-Gsx2gNhb9ZBPNwQuVkSIslBrNA/exec";
 
     pdfjsLib.GlobalWorkerOptions.workerSrc =
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-    // Persistent Device ID for 1-Device Lock
     let deviceId = localStorage.getItem("em_fso_device_id");
     if (!deviceId) {
       deviceId = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase() + "-" + Date.now().toString(36);
@@ -439,11 +607,10 @@
     let currentPage = 1;
     let totalPages = 0;
     let zoomScale = window.innerWidth < 600 ? 1.15 : 1.45;
-    let themeIndex = 0; // 0: Day, 1: Sepia, 2: Dark
+    let themeIndex = 0;
     let adminWhatsapp = "919979198228";
     let coursePrice = 299;
 
-    // Anti-Screenshot / PrintScreen / Shortcut Deterrents
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && ["s", "p", "u", "c"].includes(e.key.toLowerCase())) {
         e.preventDefault();
@@ -453,7 +620,6 @@
       }
     });
 
-    // Swipe Left / Right to Flip Book Pages on Mobile
     let touchStartX = 0;
     document.getElementById("touchShield").addEventListener("touchstart", e => {
       touchStartX = e.changedTouches[0].screenX;
@@ -467,9 +633,6 @@
     }, { passive: true });
 
     async function callApi(payload) {
-      if (!API_URL || API_URL.includes("https://script.google.com/macros/s/AKfycbwHnwaCBctND1KY3OAGxIGgF5pCt-eXvF2KTu1_3MQ-Gsx2gNhb9ZBPNwQuVkSIslBrNA/exec")) {
-        throw new Error("કૃપા કરીને index.html માં API_URL સેટ કરો.");
-      }
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -492,7 +655,6 @@
         adminWhatsapp = res.whatsapp || adminWhatsapp;
         coursePrice = res.price || 299;
 
-        // Merge server progress with local progress
         if (res.progress) {
           for (const k in res.progress) {
             const srv = res.progress[k];
@@ -509,7 +671,7 @@
         renderResumeBanner();
       } catch (err) {
         document.getElementById("catalogContainer").innerHTML =
-          `<div style="color:#dc2626;">⚠️ ${err.message}</div>`;
+          `<div style="color:#dc2626;">${err.message}</div>`;
       }
     }
 
@@ -522,17 +684,18 @@
         userAuth.isPro = true;
         userAuth.studentName = access.studentName;
         localStorage.setItem("em_fso_auth", JSON.stringify(userAuth));
-        badge.className = "pill pill-pro";
-        badge.textContent = "✅ PRO PASS ACTIVE (100% Unlocked)";
-        greet.textContent = `સ્વાગત છે, ${access.studentName || ""}`;
-        proBtn.textContent = "✅ Pro Active";
+        badge.className = "status-tag unlocked";
+        badge.textContent = "Pro Pass Active • Full Access";
+        greet.textContent = `નમસ્તે ${access.studentName || ""} • તમામ યુનિટ્સ અનલોક છે`;
+        proBtn.className = "btn btn-pro active";
+        proBtn.textContent = "Pro Active";
       } else {
         userAuth.isPro = false;
         localStorage.setItem("em_fso_auth", JSON.stringify(userAuth));
-        badge.className = "pill pill-free";
-        badge.textContent = "FREE PREVIEW (First 4 Pages / PDF)";
+        badge.className = "status-tag";
+        badge.textContent = "Free Preview (4 Pages / Unit)";
         if (access && access.studentName) {
-          greet.textContent = `${access.studentName} (${access.status})`;
+          greet.textContent = `${access.studentName} — Status: ${access.status}`;
         }
       }
     }
@@ -540,11 +703,11 @@
     function renderCatalog() {
       const box = document.getElementById("catalogContainer");
       if (catalogList.length === 0) {
-        box.className = "";
-        box.innerHTML = `<div class="lock-card">હજુ સુધી Drive ફોલ્ડરમાં કોઈ PDF મૂકવામાં આવી નથી.</div>`;
+        box.className = "state-msg";
+        box.textContent = "હજુ સુધી ફોલ્ડરમાં કોઈ PDF ઉમેરવામાં આવી નથી.";
         return;
       }
-      box.className = "grid";
+      box.className = "books-grid";
       box.innerHTML = catalogList.map(book => {
         const prog = localProgress[book.bookCode] || { lastPage: 1, totalPages: 0, bookmarks: [] };
         const pct = prog.totalPages > 0 ? Math.min(100, Math.round((prog.lastPage / prog.totalPages) * 100)) : 0;
@@ -552,26 +715,24 @@
         const hasHistory = prog.lastPage > 1;
 
         return `
-          <div class="book-card">
-            <div class="book-spine"></div>
+          <div class="unit-card">
             <div>
-              <div class="book-code">${book.bookCode} • ${book.sizeMB} MB</div>
-              <div class="book-title">${book.title}</div>
-              <div class="book-meta">
-                <span>📅 ${book.updated}</span>
-                <span>🔖 ${bmCount} Bookmarks</span>
+              <div class="unit-top">
+                <span class="unit-badge">${book.bookCode}</span>
+                <span class="unit-size">${book.sizeMB} MB • ${book.updated}</span>
               </div>
-              <div class="progress-wrap">
-                <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
-                <div class="progress-label">
-                  <span>${hasHistory ? "Last Read: Page " + prog.lastPage : "Not started yet"}</span>
-                  <span>${prog.totalPages > 0 ? pct + "%" : "4 Pages Free"}</span>
-                </div>
+              <h3 class="unit-title">${book.title}</h3>
+              <div class="unit-stats">
+                <span>${hasHistory ? "Last read: Page " + prog.lastPage : "4 pages free preview"}</span>
+                <span>${bmCount} Bookmarks</span>
+              </div>
+              <div class="prog-track">
+                <div class="prog-bar" style="width:${pct}%"></div>
               </div>
             </div>
             <button class="btn btn-primary" style="width:100%; justify-content:center;"
               onclick="openBook('${book.bookCode}', ${hasHistory ? prog.lastPage : 1})">
-              ${hasHistory ? "▶ Resume from Page " + prog.lastPage : "📖 Read Notes"}
+              ${hasHistory ? "Resume Page " + prog.lastPage + " →" : "વાંચવાનું શરૂ કરો →"}
             </button>
           </div>
         `;
@@ -645,12 +806,12 @@
         document.getElementById("totalPagesLabel").textContent = totalPages;
         document.getElementById("pageInput").max = totalPages;
 
-        await renderBase64Page(pd.pdfBase64, currentPage >= prevPage ? "flip-next" : "flip-prev");
+        await renderBase64Page(pd.pdfBase64, currentPage >= prevPage ? "turn-next" : "turn-prev");
         saveReadingProgress();
         updateBookmarkUI();
       } catch (err) {
         document.getElementById("pageLoader").innerHTML =
-          `<span style="color:#dc2626;">⚠️ ${err.message}</span>`;
+          `<span style="color:#dc2626;">${err.message}</span>`;
       }
     }
 
@@ -669,12 +830,10 @@
       canvas.height = viewport.height;
 
       await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-
-      // Burn Dynamic Diagonal Student Watermark Directly Into Canvas Pixels
       drawCanvasWatermark(ctx, canvas.width, canvas.height);
 
       const sheet = document.getElementById("pageSheet");
-      sheet.classList.remove("flip-next", "flip-prev");
+      sheet.classList.remove("turn-next", "turn-prev");
       void sheet.offsetWidth;
       sheet.classList.add(animClass);
       sheet.style.display = "block";
@@ -683,16 +842,16 @@
     function drawCanvasWatermark(ctx, w, h) {
       const wmText = userAuth.isPro
         ? `EXAM MATTERS • ${userAuth.studentName || "PRO"} • ${userAuth.mobile} • ${userAuth.proCode}`
-        : `EXAM MATTERS FSO • FREE PREVIEW • ${deviceId.slice(0, 10)}`;
+        : `EXAM MATTERS FSO • PREVIEW • ${deviceId.slice(0, 10)}`;
 
       ctx.save();
-      ctx.globalAlpha = 0.13;
-      ctx.fillStyle = "#0f172a";
-      ctx.font = "bold 15px sans-serif";
+      ctx.globalAlpha = 0.12;
+      ctx.fillStyle = "#111827";
+      ctx.font = "600 14px sans-serif";
       ctx.rotate(-26 * Math.PI / 180);
 
-      for (let y = -h; y < h * 2; y += 170) {
-        for (let x = -w; x < w * 2; x += 380) {
+      for (let y = -h; y < h * 2; y += 175) {
+        for (let x = -w; x < w * 2; x += 390) {
           ctx.fillText(wmText, x, y);
         }
       }
@@ -711,7 +870,6 @@
       if (themeIndex === 2) document.body.classList.add("dark-mode");
     }
 
-    // Bookmark & Auto-Resume Persistence
     function getBookProgress(code) {
       if (!localProgress[code]) {
         localProgress[code] = { lastPage: 1, totalPages: totalPages, bookmarks: [] };
@@ -739,7 +897,7 @@
       const prog = getBookProgress(currentBook.bookCode);
       const isMarked = prog.bookmarks.includes(currentPage);
       const btn = document.getElementById("bookmarkToggleBtn");
-      btn.textContent = isMarked ? "★ Bookmarked" : "🔖 Bookmark";
+      btn.textContent = isMarked ? "★ Bookmarked" : "Bookmark";
       btn.style.background = isMarked ? "#fef3c7" : "";
       btn.style.color = isMarked ? "#92400e" : "";
       document.getElementById("bmCount").textContent = prog.bookmarks.length;
@@ -753,11 +911,11 @@
         box.innerHTML = `<p style="color:var(--muted); font-size:13px;">આ યુનિટમાં હજુ કોઈ પેજ Bookmark કર્યું નથી.</p>`;
       } else {
         box.innerHTML = prog.bookmarks.map(p => `
-          <div class="bm-item">
-            <strong>🔖 Page ${p}</strong>
-            <div>
+          <div class="bm-row">
+            <strong>Page ${p}</strong>
+            <div style="display:flex; gap:6px;">
               <button class="btn btn-primary" onclick="closeModal('bmModal'); goPage(${p});">Open</button>
-              <button class="btn btn-light" onclick="removeBookmark(${p})">✕</button>
+              <button class="btn btn-outline" onclick="removeBookmark(${p})">✕</button>
             </div>
           </div>
         `).join("");
@@ -806,7 +964,6 @@
       }, 1500);
     }
 
-    // Pro Pass Modal Actions
     function openProModal() {
       document.getElementById("inName").value = userAuth.studentName || "";
       document.getElementById("inMobile").value = userAuth.mobile || "";
@@ -827,12 +984,12 @@
 
       if (mobile.length !== 10) {
         msgBox.style.color = "#dc2626";
-        msgBox.textContent = "કૃપા કરીને 10 અંકનો સાચો મોબાઇલ નંબર નાખો.";
+        msgBox.textContent = "કૃપા કરીને 10 અંકનો સાચો મોબાઇલ નંબર લખો.";
         return;
       }
 
-      msgBox.style.color = "#0f766e";
-      msgBox.textContent = "⏳ ચકાસણી થઈ રહી છે...";
+      msgBox.style.color = "#1e3a8a";
+      msgBox.textContent = "ચકાસણી થઈ રહી છે...";
 
       try {
         if (code.length >= 6) {
@@ -843,20 +1000,19 @@
           await initApp();
           if (userAuth.isPro) {
             msgBox.style.color = "#16a34a";
-            msgBox.textContent = "🎉 Pro Pass સફળતાપૂર્વક એક્ટિવ થઈ ગયો છે!";
+            msgBox.textContent = "Pro Pass એક્ટિવ થઈ ગયો છે!";
             setTimeout(() => {
               closeModal("proModal");
               if (currentBook) goPage(currentPage);
-            }, 900);
+            }, 800);
           } else {
-            msgBox.style.color = "#d97706";
+            msgBox.style.color = "#b45309";
             msgBox.textContent = "તમારો Pro Code હજુ PENDING છે અથવા ખોટો છે.";
           }
         } else {
-          // Generate new PENDING Pro Code & Redirect to WhatsApp for ₹299 Payment
           const res = await callApi({
             action: "registerPro",
-            studentName: name || "FSO Aspirant",
+            studentName: name || "FSO Student",
             mobile: mobile,
             deviceId: deviceId
           });
@@ -872,12 +1028,12 @@
           document.getElementById("inCode").value = res.proCode;
 
           const waText = encodeURIComponent(
-            `Hello Exam Matters! મારે Food Safety Officer (FSO) Study Material Pro Pass (₹${coursePrice}) અનલોક કરવો છે.\n\n` +
+            `Hello Exam Matters! મારે Food Safety Officer (FSO) Study Notes (₹${coursePrice}) અનલોક કરવા છે.\n\n` +
             `Name: ${res.studentName}\nMobile: ${res.mobile}\nPro Code: ${res.proCode}`
           );
-          msgBox.style.color = "#0f766e";
-          msgBox.innerHTML = `તમારો Pro Code: <strong>${res.proCode}</strong> બની ગયો છે! ₹${coursePrice} પેમેન્ટ કરીને એક્ટિવ કરવા નીચે ક્લિક કરો:<br><br>` +
-            `<a class="btn btn-gold" target="_blank" href="https://wa.me/${adminWhatsapp}?text=${waText}">💬 Send on WhatsApp (₹${coursePrice})</a>`;
+          msgBox.style.color = "#111827";
+          msgBox.innerHTML = `તમારો કોડ: <strong>${res.proCode}</strong> બની ગયો છે. એક્ટિવ કરવા WhatsApp પર મેસેજ મોકલો:<br><br>` +
+            `<a class="btn btn-primary" target="_blank" href="https://wa.me/${adminWhatsapp}?text=${waText}">WhatsApp પર મોકલો (₹${coursePrice})</a>`;
         }
       } catch (err) {
         msgBox.style.color = "#dc2626";
